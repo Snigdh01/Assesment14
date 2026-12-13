@@ -1,0 +1,24 @@
+{
+  "name": "streamsphere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StreamSphere - OTT catalog, playback entitlements and subscription platform (Project 14)",
+  "scripts": {
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/web install && python -m pip install -r services/media-intelligence/requirements.txt",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:python": "python -m uvicorn app.main:app --app-dir services/media-intelligence --port 8001 --reload",
+    "seed": "npm --prefix apps/api run seed",
+    "test:api": "npm --prefix apps/api test",
+    "test:web": "npm --prefix apps/web test",
+    "test:python": "python -m pytest services/media-intelligence/tests -q",
+    "test:e2e": "playwright test",
+    "backup:drill": "npm --prefix apps/api run backup:drill",
+    "test": "npm run test:api && npm run test:web && npm run test:python"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  },
+  "keywords": ["ott", "streaming", "entitlements", "subscriptions", "nextjs", "express", "fastapi"],
+  "license": "MIT"
+}

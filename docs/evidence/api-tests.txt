@@ -1,0 +1,54 @@
+
+ RUN  v2.1.9 C:/Users/KIIT/Downloads/Assesment14/StreamSphere/apps/api
+
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > authorizes a premium title for an active subscriber and serves a signed manifest
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > denies premium playback without a subscription but allows free titles
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > blocks an expired subscriber from replaying an old signed playback URL
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > enforces the concurrent stream limit and reuses a device session idempotently
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > rejects tampered tokens and tokens whose session has ended
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > does not leak another user’s playback session
+ [ok] src/tests/playback.test.ts > Playback authorization, entitlements and concurrency > synchronises progress idempotently and reports completion
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > rejects upload initialization from viewers and unsupported formats
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > completes a signed upload, validates content and queues jobs
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > rejects unsigned, oversized and content-type-spoofed uploads
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > handles duplicate processing jobs without duplicating renditions
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > moves a failing job to the dead-letter state and supports a controlled retry
+ [ok] src/tests/media.test.ts > Media uploads, processing jobs and idempotency > does not expose processing jobs to unauthorized roles
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > lists available plans publicly
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > creates a sandbox checkout and activates the plan through an idempotent webhook
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > rejects unsigned or tampered webhooks and invalid events
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > cancels at period end without immediately losing entitlement, and can be resumed
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > revokes live playback immediately on an immediate cancellation
+ [ok] src/tests/subscriptions.test.ts > Subscriptions, entitlements and payment webhooks > allows support agents to inspect entitlements but not viewers to inspect others
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > restricts title creation to content editors and admins
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > validates metadata and rejects publishing a title without a ready rendition
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > publishes a title once renditions are ready and records an audit trail
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > adds episodes to series only and prevents duplicates
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > provides analytics to admins with the expected shape
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > exposes health, readiness, metrics and an OpenAPI document
+ [ok] src/tests/security.test.ts > RBAC, content administration and audit > returns safe errors for malformed JSON and unknown routes
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > lists only published titles with pagination metadata
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > clamps pagination limits to protect the database
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > searches by name and synopsis
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > filters by genre and kind
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > returns title detail with episodes and playable renditions
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > returns 404 for unknown slugs
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > builds home rails including continue watching for signed-in viewers
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > returns local fallback recommendations when the Python service is offline
+ [ok] src/tests/catalog.test.ts > Catalog and metadata APIs > rejects unauthenticated access to recommendations
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > registers a viewer with a strong password and rejects a weak one
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > rejects duplicate registration and wrong credentials without leaking which failed
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > rotates refresh tokens and revokes the family when a used token is replayed
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > logs out (revokes refresh token) and rejects invalid access tokens
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > returns profile, permissions and entitlement for the current viewer
+ [ok] src/tests/auth.test.ts > Authentication and session lifecycle > never exposes stack traces or secrets in error responses
+ [ok] src/tests/playlists.test.ts > Playlists and ownership isolation > lists, creates and updates playlists with validation
+ [ok] src/tests/playlists.test.ts > Playlists and ownership isolation > adds, deduplicates and removes items while compacting positions
+ [ok] src/tests/playlists.test.ts > Playlists and ownership isolation > prevents users from reading or mutating another user’s playlist
+ [ok] src/tests/playlists.test.ts > Playlists and ownership isolation > requires authentication for playlist APIs
+
+ Test Files  7 passed (7)
+      Tests  45 passed (45)
+   Start at  21:19:13
+   Duration  5.70s (transform 376ms, setup 0ms, collect 1.40s, tests 3.94s, environment 0ms, prepare 129ms)
+

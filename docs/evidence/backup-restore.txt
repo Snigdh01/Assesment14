@@ -1,0 +1,28 @@
+StreamSphere backup & restore drill
+generatedAt: 2026-12-13T15:50:30.425Z
+engine: SQLite demo adapter (production: PostgreSQL pg_dump/pg_restore)
+source: C:\Users\KIIT\Downloads\Assesment14\StreamSphere\apps\api\.backup-drill-source.db
+backup: C:\Users\KIIT\Downloads\Assesment14\StreamSphere\docs\evidence\streamsphere-backup.db
+restore: C:\Users\KIIT\Downloads\Assesment14\StreamSphere\docs\evidence\streamsphere-restored.db
+backupSha256: 2d47fbb51a99560cfaf0ea8962c87baecd9023b1f454aaf3cdec8df28cd7193b
+sourceCountsSha256: 76c09ad64eb5fe85d151051b5b25e815799c680615d0ff884325b395eb999127
+restoredCountsSha256: 76c09ad64eb5fe85d151051b5b25e815799c680615d0ff884325b395eb999127
+integrityCheck(backup): ok
+integrityCheck(restore): ok
+foreignKeyCheck(restore): clean
+sampleUser: admin@streamsphere.dev (admin)
+sampleTitle: Orbital Drift (published)
+rowCounts:
+  users                    5 ->     5
+  titles                  10 ->    10
+  episodes                24 ->    24
+  media_assets             1 ->     1
+  processing_jobs          0 ->     0
+  plans                    4 ->     4
+  subscriptions            1 ->     1
+  playback_sessions        0 ->     0
+  watch_progress           1 ->     1
+  playlists                1 ->     1
+  audit_log               18 ->    18
+  analytics_events        18 ->    18
+result: PASS

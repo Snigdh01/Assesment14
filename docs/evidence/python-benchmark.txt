@@ -1,0 +1,8 @@
+StreamSphere recommendation benchmark
+  catalog size ............. 500
+  history size ............. 40
+  p50 ranking latency ...... 3.338 ms
+  p95 ranking latency ...... 5.396 ms
+  max ranking latency ...... 18.898 ms
+  analytics 5,000 events ... 7.469 ms
+  unique titles ........... 100

@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  api:
+    name: API (typecheck, tests, coverage)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Vitest suite
+        run: npm test
+      - name: Coverage report
+        run: npm run coverage
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-coverage
+          path: apps/api/coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  web:
+    name: Web (tests, typecheck, production build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Vitest + Testing Library
+        run: npm test
+      - name: Next.js production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-build
+          path: apps/web/.next
+          if-no-files-found: ignore
+          retention-days: 7
+
+  media-intelligence:
+    name: Python service (pytest, benchmark)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: services/media-intelligence/requirements.txt
+      - run: pip install -r services/media-intelligence/requirements.txt
+      - name: Pytest
+        working-directory: services/media-intelligence
+        run: python -m pytest tests -q
+      - name: Benchmark
+        working-directory: services/media-intelligence
+        run: python -m app.benchmark
+
+  containers:
+    name: Container definitions build
+    runs-on: ubuntu-latest
+    needs: [api, web, media-intelligence]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -t streamsphere-api:ci apps/api
+      - name: Build web image
+        run: docker build -t streamsphere-web:ci apps/web
+      - name: Build media intelligence image
+        run: docker build -t streamsphere-media:ci services/media-intelligence

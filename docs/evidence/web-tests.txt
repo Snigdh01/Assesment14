@@ -1,0 +1,32 @@
+node.exe : [33mThe CJS build of Vite's Node API is deprecated. See 
+https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 C:/Users/KIIT/Downloads/Assesment14/StreamSphere/apps/web
+
+ [ok] src/lib/api.test.ts > api client > attaches the access token and unwraps the data envelope
+ [ok] src/lib/api.test.ts > api client > refreshes once on 401 and retries the original request
+ [ok] src/lib/api.test.ts > api client > throws a typed ApiError with the server code and request id
+ [ok] src/lib/api.test.ts > api client > clears the session when refresh fails
+ [ok] src/lib/format.test.ts > presentation helpers > formats durations for films and episodes
+ [ok] src/lib/format.test.ts > presentation helpers > formats clocks with and without hours
+ [ok] src/lib/format.test.ts > presentation helpers > formats money from integer cents
+ [ok] src/lib/format.test.ts > presentation helpers > clamps percentages and derives initials
+ [ok] src/lib/format.test.ts > presentation helpers > formats dates defensively
+ [ok] src/components/components.test.tsx > PosterCard > links to the title and shows tier and format badges
+ [ok] src/components/components.test.tsx > PosterCard > renders an accessible progress indicator
+ [ok] src/components/components.test.tsx > shared states > renders an error alert with a retry action
+ [ok] src/components/components.test.tsx > shared states > renders an empty state with a custom action
+ [ok] src/components/components.test.tsx > shared states > exposes a loading grid to assistive technology
+ [ok] src/components/components.test.tsx > shared states > offers sign-in and registration to anonymous visitors
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  21:19:30
+   Duration  2.94s (transform 179ms, setup 839ms, collect 513ms, tests 308ms, environment 4.35s, prepare 587ms)
+

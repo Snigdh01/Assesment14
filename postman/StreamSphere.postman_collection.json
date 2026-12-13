@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "b6d6c2f4-1e14-4e2e-9d0e-streamsphere14",
+    "name": "StreamSphere API",
+    "description": "Project 14 OTT platform. Public catalog endpoints, JWT auth, subscription checkout (sandbox), entitlement-gated playback, media jobs and RBAC admin. All data is synthetic.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "sessionId", "value": "" },
+    { "key": "playbackToken", "value": "" },
+    { "key": "playlistId", "value": "" },
+    { "key": "planCode", "value": "standard" },
+    { "key": "titleSlug", "value": "orbital-drift" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Ops",
+      "item": [
+        { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health", "auth": { "type": "noauth" } } },
+        { "name": "OpenAPI document", "request": { "method": "GET", "url": "{{baseUrl}}/openapi.json", "auth": { "type": "noauth" } } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (viewer)",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "const body = pm.response.json();",
+              "if (body.data?.tokens) {",
+              "  pm.collectionVariables.set('accessToken', body.data.tokens.accessToken);",
+              "  pm.collectionVariables.set('refreshToken', body.data.tokens.refreshToken);",
+              "}",
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('has access token', () => pm.expect(body.data.tokens.accessToken).to.be.a('string'));"
+            ] }
+          }],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"viewer@streamsphere.dev\",\n  \"password\": \"StreamSphere@2026\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@streamsphere.dev\",\n  \"password\": \"StreamSphere@2026\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        { "name": "Current user", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        {
+          "name": "Refresh tokens",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "Logout (revoke family)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" },
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        { "name": "Home rails", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/home", "auth": { "type": "noauth" } } },
+        { "name": "Browse titles", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/titles?page=1&limit=12&sort=newest", "auth": { "type": "noauth" } } },
+        { "name": "Search titles", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/titles?q=orbital", "auth": { "type": "noauth" } } },
+        { "name": "Genres", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/genres", "auth": { "type": "noauth" } } },
+        { "name": "Title detail", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/titles/{{titleSlug}}", "auth": { "type": "noauth" } } },
+        { "name": "Recommendations (personalized)", "request": { "method": "GET", "url": "{{baseUrl}}/catalog/recommendations?limit=6" } }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        { "name": "Plans", "request": { "method": "GET", "url": "{{baseUrl}}/plans", "auth": { "type": "noauth" } } },
+        { "name": "My subscription", "request": { "method": "GET", "url": "{{baseUrl}}/subscriptions/me" } },
+        {
+          "name": "Checkout (create sandbox intent)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"planCode\": \"{{planCode}}\"\n}" },
+            "url": "{{baseUrl}}/subscriptions/checkout"
+          }
+        },
+        {
+          "name": "Checkout complete (sandbox UI helper)",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": ["pm.test('201/200', () => pm.expect([200,201]).to.include(pm.response.code));"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"planCode\": \"{{planCode}}\"\n}" },
+            "url": "{{baseUrl}}/subscriptions/checkout/complete"
+          }
+        },
+        {
+          "name": "Cancel at period end",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"immediate\": false\n}" },
+            "url": "{{baseUrl}}/subscriptions/me/cancel"
+          }
+        },
+        { "name": "Resume subscription", "request": { "method": "POST", "header": [{ "key": "content-type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/subscriptions/me/resume" } },
+        {
+          "name": "Sandbox webhook (HMAC required)",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [
+              { "key": "content-type", "value": "application/json" },
+              { "key": "x-streamsphere-signature", "value": "<hmac-sha256-of-raw-body>" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"evt_sandbox_001\",\n  \"type\": \"checkout.completed\",\n  \"data\": { \"userId\": \"user_1\", \"planCode\": \"standard\" }\n}" },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playback",
+      "item": [
+        {
+          "name": "Start playback session",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "if (body.data?.session?.id) pm.collectionVariables.set('sessionId', body.data.session.id);"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titleId\": \"title_001\",\n  \"deviceName\": \"Postman\",\n  \"fingerprint\": \"postman-device-001\"\n}" },
+            "url": "{{baseUrl}}/playback/sessions"
+          }
+        },
+        {
+          "name": "Issue playback token",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "if (body.data?.token) pm.collectionVariables.set('playbackToken', body.data.token);", "pm.test('server-side entitlement checked', () => pm.expect(body.data.manifestUrl).to.be.a('string'));"] }
+          }],
+          "request": { "method": "POST", "url": "{{baseUrl}}/playback/sessions/{{sessionId}}/token" }
+        },
+        { "name": "Heartbeat", "request": { "method": "POST", "header": [{ "key": "content-type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/playback/sessions/{{sessionId}}/heartbeat" } },
+        { "name": "Stream manifest (revalidates entitlement)", "request": { "method": "GET", "url": "{{baseUrl}}/playback/stream?token={{playbackToken}}", "auth": { "type": "noauth" } } },
+        { "name": "End session (revokes tokens)", "request": { "method": "POST", "header": [{ "key": "content-type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/playback/sessions/{{sessionId}}/end" } },
+        { "name": "Active sessions", "request": { "method": "GET", "url": "{{baseUrl}}/playback/sessions" } },
+        {
+          "name": "Save progress",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titleId\": \"title_001\",\n  \"positionSeconds\": 1200,\n  \"durationSeconds\": 5400\n}" },
+            "url": "{{baseUrl}}/playback/progress"
+          }
+        },
+        { "name": "Progress for title", "request": { "method": "GET", "url": "{{baseUrl}}/playback/progress/title_001" } },
+        { "name": "Watch history", "request": { "method": "GET", "url": "{{baseUrl}}/playback/history" } }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        { "name": "List playlists", "request": { "method": "GET", "url": "{{baseUrl}}/playlists" } },
+        {
+          "name": "Create playlist",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "if (body.data?.id) pm.collectionVariables.set('playlistId', body.data.id);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman picks\",\n  \"description\": \"Created by the assessment collection\",\n  \"isPublic\": false\n}" },
+            "url": "{{baseUrl}}/playlists"
+          }
+        },
+        {
+          "name": "Add title",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titleId\": \"title_001\"\n}" },
+            "url": "{{baseUrl}}/playlists/{{playlistId}}/items"
+          }
+        },
+        { "name": "Remove title", "request": { "method": "DELETE", "url": "{{baseUrl}}/playlists/{{playlistId}}/items/title_001" } }
+      ]
+    },
+    {
+      "name": "Admin (RBAC)",
+      "item": [
+        { "name": "Admin titles", "request": { "method": "GET", "url": "{{baseUrl}}/admin/titles?limit=50" } },
+        {
+          "name": "Create draft title",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Test Title\",\n  \"kind\": \"movie\",\n  \"releaseYear\": 2026,\n  \"accessTier\": \"free\"\n}" },
+            "url": "{{baseUrl}}/admin/titles"
+          }
+        },
+        { "name": "Publish title", "request": { "method": "POST", "header": [{ "key": "content-type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/admin/titles/title_010/publish" } },
+        { "name": "Analytics overview", "request": { "method": "GET", "url": "{{baseUrl}}/admin/analytics/overview?days=30" } },
+        { "name": "Media jobs", "request": { "method": "GET", "url": "{{baseUrl}}/admin/jobs?limit=30" } },
+        { "name": "Run due jobs", "request": { "method": "POST", "header": [{ "key": "content-type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"limit\": 5\n}" }, "url": "{{baseUrl}}/admin/jobs/run" } },
+        { "name": "Audit log", "request": { "method": "GET", "url": "{{baseUrl}}/admin/audit?limit=50" } },
+        { "name": "Users", "request": { "method": "GET", "url": "{{baseUrl}}/admin/users" } }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "Init upload",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "content-type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titleId\": \"title_004\",\n  \"fileName\": \"trailer.mp4\",\n  \"mimeType\": \"video/mp4\",\n  \"bytes\": 1048576\n}" },
+            "url": "{{baseUrl}}/media/uploads"
+          }
+        },
+        { "name": "Asset detail", "request": { "method": "GET", "url": "{{baseUrl}}/media/assets/asset_0001" } }
+      ]
+    }
+  ]
+}

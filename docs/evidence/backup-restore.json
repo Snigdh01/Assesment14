@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "generatedAt": "2026-12-13T15:50:30.425Z",
+  "checksum": "2d47fbb51a99560cfaf0ea8962c87baecd9023b1f454aaf3cdec8df28cd7193b",
+  "sourceCounts": {
+    "users": 5,
+    "titles": 10,
+    "episodes": 24,
+    "media_assets": 1,
+    "processing_jobs": 0,
+    "plans": 4,
+    "subscriptions": 1,
+    "playback_sessions": 0,
+    "watch_progress": 1,
+    "playlists": 1,
+    "audit_log": 18,
+    "analytics_events": 18
+  },
+  "restoredCounts": {
+    "users": 5,
+    "titles": 10,
+    "episodes": 24,
+    "media_assets": 1,
+    "processing_jobs": 0,
+    "plans": 4,
+    "subscriptions": 1,
+    "playback_sessions": 0,
+    "watch_progress": 1,
+    "playlists": 1,
+    "audit_log": 18,
+    "analytics_events": 18
+  },
+  "integrity": "ok",
+  "restoredIntegrity": "ok",
+  "foreignKeyOk": true
+}
